@@ -24,7 +24,8 @@ export default function AdminPage() {
 
     const fetchStats = async () => {
         try {
-            const res = await fetch("http://localhost:3001/api/admin/stats", {
+            const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001";
+            const res = await fetch(`${backendUrl}/api/admin/stats`, {
                 headers: { "Authorization": `Bearer ${token}` }
             });
             if (res.ok) {
@@ -63,14 +64,15 @@ export default function AdminPage() {
         setLoading(true);
         setError("");
         try {
-            const resNonce = await fetch(`http://localhost:3001/api/admin/nonce/${account}`);
+            const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001";
+            const resNonce = await fetch(`${backendUrl}/api/admin/nonce/${account}`);
             if (!resNonce.ok) throw new Error("Not authorized or failed to get nonce");
             const { nonce } = await resNonce.json();
 
             const message = `Sign this message to authenticate as Admin. Nonce: ${nonce}`;
             const signature = await signer.signMessage(message);
 
-            const resLogin = await fetch(`http://localhost:3001/api/admin/login`, {
+            const resLogin = await fetch(`${backendUrl}/api/admin/login`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ wallet: account, signature })

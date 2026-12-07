@@ -17,7 +17,8 @@ export default function FaucetPage() {
         setSuccess("");
         
         try {
-            const res = await fetch("http://localhost:3001/api/faucet", {
+            const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001";
+            const res = await fetch(`${backendUrl}/api/faucet`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ wallet: account })

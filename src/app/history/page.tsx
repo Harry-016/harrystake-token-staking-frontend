@@ -13,7 +13,8 @@ export default function HistoryPage() {
     const fetchHistory = async () => {
         if (!account) return;
         try {
-            const r = await fetch(`http://localhost:3001/api/user/${account}/history`);
+            const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001";
+            const r = await fetch(`${backendUrl}/api/user/${account}/history`);
             if (r.ok) {
                 const data = await r.json();
                 setHistory(data);

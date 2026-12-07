@@ -24,7 +24,8 @@ export default function Dashboard() {
             await tx.wait();
             setUnstakePos(null);
             // Refresh
-            const r = await fetch(`http://localhost:3001/api/user/${account}/positions`);
+            const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001";
+            const r = await fetch(`${backendUrl}/api/user/${account}/positions`);
             setPositions(await r.json());
         } catch(e: any) {
             console.error(e);
@@ -36,7 +37,8 @@ export default function Dashboard() {
     const fetchPositions = async () => {
         if (!account) return;
         try {
-            const r = await fetch(`http://localhost:3001/api/user/${account}/positions`);
+            const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001";
+            const r = await fetch(`${backendUrl}/api/user/${account}/positions`);
             if (r.ok) {
                 setPositions(await r.json());
             } else {
@@ -202,7 +204,7 @@ export default function Dashboard() {
                                 <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#8A6A4A' }} tickFormatter={(val) => val.toLocaleString()} />
                                 <Tooltip 
                                     contentStyle={{ borderRadius: '12px', border: '1px solid #E7E1D6', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                                    formatter={(value: number) => [`${value.toLocaleString()} HT`, 'Estimated Balance']}
+                                    formatter={(value: any) => [`${Number(value ?? 0).toLocaleString()} HT`, 'Estimated Balance']}
                                 />
                                 <Area type="monotone" dataKey="value" stroke="#D4A72C" strokeWidth={3} fillOpacity={1} fill="url(#colorValue)" />
                             </AreaChart>
